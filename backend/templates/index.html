@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Flask + MySQL Web UI</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h1 { color: #333; }
+    form { margin-bottom: 20px; }
+    input[type="text"] { padding: 8px; width: 280px; }
+    button { padding: 8px 14px; margin-left: 8px; }
+    table { border-collapse: collapse; width: 70%; margin-top: 12px; }
+    th, td { padding: 8px 12px; border: 1px solid #ccc; text-align: left; }
+    th { background: #f5f5f5; }
+    .flash { padding: 10px; border-radius: 6px; margin-bottom: 10px; }
+    .flash.success { background: #e6ffed; border: 1px solid #b7eb8f; }
+    .flash.error { background: #fff2f0; border: 1px solid #ffa39e; }
+  </style>
+</head>
+<body>
+  <h1>Flask + MySQL Web UI</h1>
+
+  {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="/">
+    <input type="text" name="name" placeholder="Enter item name" required />
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Stored Items</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Created At</th>
+      <th>Action</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.created_at }}</td>
+      <td>
+        <form method="POST" action="/delete/{{ item.id }}" style="display:inline">
+          <button type="submit" onclick="return confirm('Delete this item?');">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No items yet.</td></tr>
+    {% endfor %}
+  </table>
+
+  <p style="margin-top:24px;color:#666;">
+    DB via env: <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>
+  </p>
+</body>
+</html>
