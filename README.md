@@ -1,4 +1,4 @@
-# Flask + MySQL Web UI (No Docker)
+# Flask + MySQL Web UI
 
 A minimal two-tier app: Flask backend + MySQL database, with a simple web UI
 to add/list/delete items stored in MySQL. **No Docker files included**.
